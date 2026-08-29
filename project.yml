@@ -1,0 +1,104 @@
+name: BundleWish
+options:
+  bundleIdPrefix: com.tenx
+  deploymentTarget:
+    iOS: "17.0"
+  developmentLanguage: en
+  createIntermediateGroups: true
+  groupSortPosition: top
+
+settings:
+  base:
+    SWIFT_VERSION: "5.10"
+    DEVELOPMENT_TEAM: 84PVDPSH2W
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+    SWIFT_STRICT_CONCURRENCY: minimal
+    GENERATE_INFOPLIST_FILE: NO
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+
+targets:
+  BundleWish:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: Sources
+      - path: Resources
+    info:
+      path: Resources/Info.plist
+      properties:
+        CFBundleDisplayName: BundleWish
+        CFBundleShortVersionString: "1.0"
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        CFBundleURLTypes:
+          - CFBundleURLName: com.tenx.bundlewish
+            CFBundleURLSchemes:
+              - bundlewish
+        ITSAppUsesNonExemptEncryption: false
+        UIRequiredDeviceCapabilities:
+          - arm64
+        LSApplicationCategoryType: public.app-category.shopping
+        NSCameraUsageDescription: "BundleWish uses the camera to scan barcodes (EAN/UPC) so you can add products to your wishlist in one tap."
+        NSUserNotificationsUsageDescription: "BundleWish sends you a notification when a watched item drops below your price threshold."
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.tenx.bundlewish
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        TARGETED_DEVICE_FAMILY: "1"
+        SUPPORTS_MACCATALYST: NO
+        ENABLE_TESTABILITY: YES
+
+  BundleWishTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: Tests/BundleWishTests
+    dependencies:
+      - target: BundleWish
+    info:
+      path: Tests/BundleWishTests/Info.plist
+      properties:
+        CFBundleShortVersionString: "1.0"
+
+  BundleWishUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: Tests/BundleWishUITests
+    dependencies:
+      - target: BundleWish
+    info:
+      path: Tests/BundleWishUITests/Info.plist
+      properties:
+        CFBundleShortVersionString: "1.0"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.tenx.bundlewish-uitests
+        TEST_TARGET_NAME: BundleWish
+
+schemes:
+  BundleWish:
+    build:
+      targets:
+        BundleWish: all
+        BundleWishTests: [test]
+        BundleWishUITests: [test]
+    test:
+      targets:
+        - BundleWishTests
+        - BundleWishUITests
+      gatherCoverageData: true
+    run:
+      config: Debug
+    archive:
+      config: Release
